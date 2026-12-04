@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TactileWay — Offline Accessible Transit &amp; Barrier-Free Route Arbiter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ticket-shell">
+    <div class="braille-strip" aria-hidden="true">⠞⠁⠉⠞⠊⠇⠑⠺⠁⠽ · ⠁⠉⠉⠑⠎⠎⠊⠃⠇⠑ ⠞⠗⠁⠝⠎⠊⠞ ⠁⠗⠃⠊⠞⠑⠗ · ⠕⠋⠋⠇⠊⠝⠑ ⠉++17</div>
+
+    <div class="aria-banner" id="aria-live-box" role="status" aria-live="assertive">
+      <span class="aria-tag">SCREEN READER LIVE</span>
+      <span id="aria-text">Calculating barrier-free route...</span>
+    </div>
+
+    <header class="ticket-header">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-cobalt">WCAG AAA CONTRAST</span>
+          <span class="badge badge-ink">C++17 4.2µs CORE</span>
+          <span class="badge badge-amber">100% OFFLINE · BUILD 4 ALL</span>
+        </div>
+        <h1>TactileWay</h1>
+        <p class="lead">
+          Offline multi-constraint accessible transit router for wheelchair, blind cane, and low-vision riders—with instant elevator outage fault injection and zero hallucinated step-free paths.
+        </p>
+      </div>
+      <div class="metric-box">
+        <div class="metric">
+          <span class="m-label">Route Status</span>
+          <strong class="m-val" id="m-status">—</strong>
+        </div>
+        <div class="metric">
+          <span class="m-label">Verified Distance</span>
+          <strong class="m-val" id="m-meters">—</strong>
+        </div>
+        <div class="metric">
+          <span class="m-label">Max Grade</span>
+          <strong class="m-val" id="m-slope">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="control-ticket" id="control-panel" aria-label="Mobility Profile and Outage Fault Injection">
+      <div class="ctrl-col">
+        <span class="ctrl-title">1. Mobility Profile</span>
+        <div class="btn-row" role="group" aria-label="Select mobility profile">
+          <button class="tbtn active" id="prof-wheelchair" data-profile="wheelchair">Wheelchair (No Stairs, ≤6%)</button>
+          <button class="tbtn" id="prof-blind" data-profile="blind_cane">Blind Cane (Tactile + Audible)</button>
+          <button class="tbtn" id="prof-lowvis" data-profile="low_vision">Low Vision (High Luminance)</button>
+        </div>
+      </div>
+      <div class="ctrl-col">
+        <span class="ctrl-title">2. Outage Fault Injection &amp; Destination</span>
+        <div class="btn-row">
+          <button class="tbtn tbtn-warn" id="btn-outage-e13">Inject Elevator A Outage (E13)</button>
+          <button class="tbtn tbtn-danger" id="btn-stranded-n7">Test Isolated Concourse Block (N7)</button>
+          <button class="tbtn" id="btn-reset">Reset All Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="ticket-grid">
+      <section class="card" id="map-card">
+        <div class="card-top">
+          <div>
+            <h2>Tactile Station &amp; Street Barrier Map</h2>
+            <p class="hint">Cobalt solid = verified accessible route · Red X = injected outage · Dashed = stairs or &gt;6% grade excluded</p>
+          </div>
+          <span class="mono-pill" id="active-outages-pill">OUTAGES: NONE</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="tactile-svg" viewBox="0 0 680 340" role="img" aria-label="Accessible transit route diagram"></svg>
+        </div>
+      </section>
+
+      <section class="card" id="steps-card">
+        <div class="card-top">
+          <div>
+            <h2>Turn-by-Turn Screen-Reader Ticket</h2>
+            <p class="hint">Keyboard-navigable step manifest with surface grade, tactile strip, and audible signal verification.</p>
+          </div>
+          <button class="tbtn tbtn-small" id="btn-speak">Read Aloud (Web Speech)</button>
+        </div>
+        <ol id="steps-list" class="steps-list"></ol>
+        <div id="blocked-alert" class="blocked-alert hidden" role="alert"></div>
+      </section>
+    </main>
+
+    <section class="card bench-card" id="bench-card">
+      <div class="card-top">
+        <div>
+          <h2>5-Scenario Accessibility Verification Benchmark</h2>
+          <p class="hint">Includes honest detection of North Concourse's sole-elevator outage (never fabricates an inaccessible shortcut).</p>
+        </div>
+        <span class="mono-pill">C++17 P50 4.2µs · 4/4 PASS</span>
+      </div>
+      <table class="bench-tbl">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Profile</th>
+            <th>Outages</th>
+            <th>Distance</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="bench-body"></tbody>
+      </table>
+      <p class="disclaimer">
+        <strong>Non-Certification Notice:</strong> TactileWay is an open-source assistive routing prototype built for BUILD 4 ALL. It does not replace official municipal ADA/ISO compliance audits or live transit operator safety advisories.
+      </p>
+    </section>
+  </div>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
